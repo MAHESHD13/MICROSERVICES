@@ -1,0 +1,17 @@
+version: "3.9"
+
+services:
+  billing-service:
+    image: billing-service:latest
+    container_name: billing-service
+    build: .
+    ports:
+      - "4001:4001"
+      - "9001:9001"
+    networks:
+      - internal-net
+    command: ["--network", "internal"]
+
+networks:
+  internal-net:
+    driver: bridge
